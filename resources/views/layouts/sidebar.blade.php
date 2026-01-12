@@ -18,15 +18,12 @@
         <div class="pt-2 text-xs uppercase text-gray-400 px-3">Panel</div>
 
         @if(auth()->user()->role === 'fighter')
-        <a href="{{ url('/fighter') }}" class="block px-3 py-2 rounded hover:bg-gray-100">Panel zawodnika</a>
         <a href="{{ url('/fighter/trainings') }}" class="block px-3 py-2 rounded hover:bg-gray-100">Treningi</a>
         <a href="{{ url('/fighter/proposals') }}" class="block px-3 py-2 rounded hover:bg-gray-100">Propozycje treningu</a>
         @elseif(auth()->user()->role === 'coach')
-        <a href="{{ url('/coach') }}" class="block px-3 py-2 rounded hover:bg-gray-100">Panel trenera</a>
         <a href="{{ url('/coach/trainings') }}" class="block px-3 py-2 rounded hover:bg-gray-100">Moje treningi</a>
         <a href="{{ url('/coach/proposals') }}" class="block px-3 py-2 rounded hover:bg-gray-100">Propozycje od zawodników</a>
         @elseif(auth()->user()->role === 'president')
-        <a href="{{ url('/president') }}" class="block px-3 py-2 rounded hover:bg-gray-100">Panel prezesa</a>
         <a href="{{ route('president.coaches.index') }}" class="block px-3 py-2 rounded hover:bg-gray-100">Trenerzy</a>
         <a href="{{ route('president.fighters.index') }}" class="block px-3 py-2 rounded hover:bg-gray-100">Zawodnicy</a>
         <a href="{{ url('/president/disciplines') }}" class="block px-3 py-2 rounded hover:bg-gray-100">Dyscypliny</a>
